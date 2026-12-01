@@ -99,7 +99,7 @@ components:
       - componentName: github.com/openmcp-project/service-provider-argocd
         name: service-provider-argocd
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-argocd
-        version: "v0.2.1"
+        version: "v0.3.0"
 
       # Cluster Providers
 
