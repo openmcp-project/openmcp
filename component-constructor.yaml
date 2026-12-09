@@ -17,7 +17,7 @@ components:
       - componentName: github.com/openmcp-project/openmcp-operator
         name: openmcp-operator
         # renovate: datasource=github-releases depName=openmcp-project/openmcp-operator
-        version: "v1.4.5"
+        version: "v1.4.6"
 
       - componentName: github.com/openmcp-project/gitops-templates
         name: gitops-templates
