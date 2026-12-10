@@ -27,7 +27,7 @@ components:
       - componentName: github.com/openmcp-project/control-plane-operator
         name: control-plane-operator
         # renovate: datasource=github-releases depName=openmcp-project/control-plane-operator
-        version: "v0.5.9"
+        version: "v0.5.10"
 
       - componentName: github.com/openmcp-project/platform-service-quota
         name: platform-service-quota
