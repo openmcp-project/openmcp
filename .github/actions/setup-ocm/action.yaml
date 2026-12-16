@@ -11,5 +11,7 @@ runs:
         OCM_VERSION: v0.25.0
       run: |
         curl -fsSL "https://github.com/open-component-model/open-component-model/releases/download/${OCM_VERSION}/ocm-linux-amd64" --output "$RUNNER_TEMP/ocm"
-        chmod +x "$RUNNER_TEMP/ocm"
-        echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+        # install into a directory that is already in the PATH instead of extending the PATH via GITHUB_PATH
+        sudo install -m 0755 "$RUNNER_TEMP/ocm" /usr/local/bin/ocm
+        rm "$RUNNER_TEMP/ocm"
+        ocm version
