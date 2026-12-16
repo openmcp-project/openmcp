@@ -77,7 +77,7 @@ jobs:
 
       - name: setup OCM
         if: ${{ env.SKIP != 'true' }}
-        uses: ./.github/actions/setup-ocm
+        uses: $/.github/actions/setup-ocm
 
       - name: Install cosign
         if: ${{ env.SKIP != 'true' }}

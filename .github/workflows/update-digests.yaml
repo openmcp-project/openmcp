@@ -41,19 +41,21 @@ jobs:
     environment: release # provides OPENCONTROLPLANE_CI_PEM_FILE
     steps:
       - name: Create GitHub App token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         id: app-token
         with:
           app-id: 1312871 # opencontrolplane-ci GitHub App
           private-key: ${{ secrets.OPENCONTROLPLANE_CI_PEM_FILE }}
+          # the token is only needed to push the digest commit, do not inherit all permissions of the installation
+          permission-contents: write
 
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false # the app token is only passed to the push step
 
       - name: Setup OCM
-        uses: ./.github/actions/setup-ocm
+        uses: $/.github/actions/setup-ocm
 
       - name: Setup Go
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
@@ -74,6 +76,8 @@ jobs:
             --repository "ctf::$RUNNER_TEMP/verify-ctf"
 
       - name: Commit and push digests
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           if git diff --quiet -- component-constructor.yaml; then
             echo "Digests are already up to date."
@@ -84,4 +88,4 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add component-constructor.yaml
           git commit -m "chore: update component reference digests"
-          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${GITHUB_REF_NAME}"
