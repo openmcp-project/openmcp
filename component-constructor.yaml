@@ -106,7 +106,7 @@ components:
       - componentName: github.com/openmcp-project/cluster-provider-gardener
         name: cluster-provider-gardener
         # renovate: datasource=github-releases depName=openmcp-project/cluster-provider-gardener
-        version: "v0.16.6"
+        version: "v0.18.0"
 
       - componentName: github.com/openmcp-project/cluster-provider-kind
         name: cluster-provider-kind
