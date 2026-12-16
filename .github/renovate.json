@@ -24,6 +24,16 @@
   ],
   "customManagers": [
     {
+      "description": "OCM CLI version used by all workflows (single place: .github/actions/setup-ocm).",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/actions/setup-ocm/action\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>[a-z-.]+?) depName=(?<depName>[^\\s]+?)\\s+OCM_VERSION: (?<currentValue>\\S+)"
+      ]
+    },
+    {
       "description": "All component dependencies and their versions used in the openMCP project.",
       "customType": "regex",
       "managerFilePatterns": [

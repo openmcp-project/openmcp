@@ -1,0 +1,15 @@
+name: Setup OCM
+description: Installs the OCM CLI. This is the single place that defines the OCM version used by all workflows (managed by Renovate).
+
+runs:
+  using: composite
+  steps:
+    - name: Install OCM CLI
+      shell: bash
+      env:
+        # renovate: datasource=github-releases depName=open-component-model/open-component-model
+        OCM_VERSION: v0.25.0
+      run: |
+        curl -fsSL "https://github.com/open-component-model/open-component-model/releases/download/${OCM_VERSION}/ocm-linux-amd64" --output "$RUNNER_TEMP/ocm"
+        chmod +x "$RUNNER_TEMP/ocm"
+        echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
