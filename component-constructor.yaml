@@ -1,4 +1,5 @@
-# yaml-language-server: $schema=https://ocm.software/schemas/configuration-schema.yaml
+# The published https://ocm.software/schemas/configuration-schema.yaml does not know `digest` for componentReferences yet.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/open-component-model/open-component-model/main/bindings/go/constructor/spec/v1/resources/schema-2020-12.json
 
 components:
   - name: github.com/openmcp-project/openmcp
@@ -13,31 +14,55 @@ components:
         name: mcp-operator
         # renovate: datasource=github-releases depName=openmcp-project/mcp-operator
         version: "v0.58.7"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: f36c5056d99f9f3ddc1580e2949e0237bbfedd81f7e864e3f9b8f11ca8f92769
 
       - componentName: github.com/openmcp-project/openmcp-operator
         name: openmcp-operator
         # renovate: datasource=github-releases depName=openmcp-project/openmcp-operator
         version: "v1.4.6"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 9067f17891f612b96fb2e83fce4d65c131f38aa67ff9b90103598cd3be3b6c7c
 
       - componentName: github.com/openmcp-project/gitops-templates
         name: gitops-templates
         # renovate: datasource=github-releases depName=openmcp-project/gitops-templates
         version: "v0.2.2"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 854d9084c17f41e66d148c805184584b8e6078090445c3b2b15441e8470acab0
 
       - componentName: github.com/openmcp-project/control-plane-operator
         name: control-plane-operator
         # renovate: datasource=github-releases depName=openmcp-project/control-plane-operator
         version: "v0.5.10"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: b7a9c2a717c9a928ae92f8b55c515fe9a97be2144d6a8dd371bf0500a9fb45ca
 
       - componentName: github.com/openmcp-project/platform-service-quota
         name: platform-service-quota
         # renovate: datasource=github-releases depName=openmcp-project/platform-service-quota
         version: "v1.2.5"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 7d08464d618de99ab6c16ab5b6b20c825b3e6c1ced25a34a094801206cac6333
 
       - componentName: github.com/openmcp-project/bootstrapper
         name: bootstrapper
         # renovate: datasource=github-releases depName=openmcp-project/bootstrapper
         version: "v0.19.12"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 0094f4f8ba881e923ad22648ebceb651bd028ab589167bc1b2381a473197216f
 
       # Service Providers
 
@@ -45,61 +70,109 @@ components:
         name: service-provider-landscaper
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-landscaper
         version: "v1.4.1"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: cd3a5790e694a311e3665f93a2cf8697d3fedff8922a4890afc65dd3a62034e7
 
       - componentName: github.com/openmcp-project/service-provider-crossplane
         name: service-provider-crossplane
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-crossplane
         version: "v1.6.0"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: db090d02ec519caf5cbb27e3cd8821e9ecb6ce4c2fcccf862895c89c69837756
 
       - componentName: github.com/openmcp-project/service-provider-external-secrets
         name: service-provider-external-secrets
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-external-secrets
         version: "v1.2.8"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 6418736bdb4fc6b30bf40d9aacdc5a4bf4111c8bdb48370c21e49e31f15c107f
 
       - componentName: github.com/openmcp-project/service-provider-flux
         name: service-provider-flux
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-flux
         version: "v1.3.6"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 5e8eb6a35ba1344cffdd145ca63914498f5f6a0741129f2aeeb047596dafefc1
 
       - componentName: github.com/openmcp-project/service-provider-metrics-operator
         name: service-provider-metrics-operator
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-metrics-operator
         version: "v0.3.5"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: d3f40f7e3b02e6ed32884c0cd77403b15e895da905bad926c6c47ca2f36e84de
 
       - componentName: github.com/openmcp-project/service-provider-otel-operator
         name: service-provider-otel-operator
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-otel-operator
         version: "v1.1.1"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 54b2001ec02ebd2b207966829bd4115b26489363be2006640cf5bf71548ea5ad
 
       - componentName: github.com/openmcp-project/service-provider-velero
         name: service-provider-velero
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-velero
         version: "v1.3.3"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 726444375bd416be6dd8dec93e6ea974805788d3504cc26c2deed074084126c3
 
       - componentName: github.com/open-component-model/service-provider-ocm
         name: service-provider-ocm
         # renovate: datasource=github-releases depName=open-component-model/service-provider-ocm
         version: "v0.8.0"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 4335649f24918e74174bfabeb85b7c21b711a46a44ebe541cc430f30d6db7f8a
 
       - componentName: github.com/openmcp-project/service-provider-kro
         name: service-provider-kro
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-kro
         version: "v1.6.1"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 1bb56b327da073dff05efe6cfe4741bf9b146024c8a869f8e3591802ada4802c
 
       - componentName: github.com/open-component-model/service-provider-odg
         name: service-provider-odg
         # renovate: datasource=github-releases depName=open-component-model/service-provider-odg
         version: "v0.2.0"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 01503ba72fb0e47ece6a4311abcb81a31d83c3febac7fe2e72ba9cca2f3c018e
 
       - componentName: github.com/openmcp-project/service-provider-kyverno
         name: service-provider-kyverno
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-kyverno
         version: "v1.1.6"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 087affafc93b91835dfbc851635cb64f41941cdf06c475ca16542c85a3d571e4
 
       - componentName: github.com/openmcp-project/service-provider-argocd
         name: service-provider-argocd
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-argocd
         version: "v0.3.0"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: b0f5c6648bf7621b02cfae1fcd446ffaa161cb22a0c595d3148a38d12b7d2e96
 
       # Cluster Providers
 
@@ -107,11 +180,19 @@ components:
         name: cluster-provider-gardener
         # renovate: datasource=github-releases depName=openmcp-project/cluster-provider-gardener
         version: "v0.16.6"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 77070c6e853c682311c7a1877ce59b88873803ba323a6aa573c22bbd5173d97d
 
       - componentName: github.com/openmcp-project/cluster-provider-kind
         name: cluster-provider-kind
         # renovate: datasource=github-releases depName=openmcp-project/cluster-provider-kind
         version: "v0.7.6"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: d7b67a092e5508582b2050d91e62ae6f3f96d223b1f657c3fcb24ce8265e7726
 
       # Platform Services
 
@@ -119,46 +200,82 @@ components:
         name: platform-service-dns
         # renovate: datasource=github-releases depName=openmcp-project/platform-service-dns
         version: "v0.2.5"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 4fb9a3ada8f6ec2233cfbee223affa78d1085b1a27dbd5f2b37f2dd4fa67a98d
 
       - componentName: github.com/openmcp-project/platform-service-gardener-ipam
         name: platform-service-gardener-ipam
         # renovate: datasource=github-releases depName=openmcp-project/platform-service-gardener-ipam
         version: "v0.4.5"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: d496c29c934effc932e0da56d92ae81de3233a560bea38b9f43d08a4a578687c
 
       - componentName: github.com/openmcp-project/platform-service-gateway
         name: platform-service-gateway
         # renovate: datasource=github-releases depName=openmcp-project/platform-service-gateway
         version: "v0.2.9"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: e9a9cb9294736c7c4d2f8622e1c27f35087b341cc6c874621864798588f666d3
 
       - componentName: github.com/openmcp-project/platform-service-test-runner
         name: platform-service-test-runner
         # renovate: datasource=github-releases depName=openmcp-project/platform-service-test-runner
         version: "v1.4.4"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 4a34ce4d2bfd6c1fee76ca06bda41bf67d331ec2b8f6484ad45b66f7811c4b9d
 
       - componentName: github.com/openmcp-project/platform-service-project-workspace
         name: platform-service-project-workspace
         # renovate: datasource=github-releases depName=openmcp-project/platform-service-project-workspace
         version: "v2.4.5"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: c89606ea8b4ae3c6207e6f8412b5de9147bec553e9e5d204f77d4535a245eda2
 
       - componentName: github.com/openmcp-project/platform-service-resource-replicator
         name: platform-service-resource-replicator
         # renovate: datasource=github-releases depName=openmcp-project/platform-service-resource-replicator
         version: "v0.2.4"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 8cc9c2c691957a93d25bd3d920296b17c994c0cbb23ba96bf1794f95b0aa06c4
 
       - componentName: github.com/openmcp-project/usage-operator
         name: platform-service-usage
         # Old usage operator. Version v0.1.0 is fix. Do not change it.
         version: "v0.1.0"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: ed34430cc971583fd329de9b4a8ca9cd4f208cb1c7da89b6a44c76d991af5c3d
 
       - componentName: github.com/openmcp-project/usage-operator
         name: platform-service-usagev2
         # renovate: datasource=github-releases depName=openmcp-project/usage-operator
         version: "v1.1.6"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 4c5083f08ff9912b778acb787305044121b6e62e044fbfe3cae4ccc960b8ed85
 
       # observability-stack
       - componentName: github.com/openmcp-project/observability-stack
         name: observability-stack
         # renovate: datasource=github-releases depName=openmcp-project/observability-stack
         version: "v0.1.10"
+        digest:
+          hashAlgorithm: SHA-256
+          normalisationAlgorithm: jsonNormalisation/v4alpha3
+          value: 55ccaa5e84a3dac8d36b1b3af747308f382c484f44a13b8c139cab39b39b6087
 
     resources: []

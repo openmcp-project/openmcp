@@ -1,0 +1,90 @@
+name: Update component digests
+
+# Renovate only bumps the `version` of a componentReference in component-constructor.yaml.
+# Every reference is pinned via a digest, which Renovate cannot calculate (it is the digest of the
+# normalised OCM component descriptor, not an OCI/git digest). This workflow recalculates the digests
+# for Renovate branches and pushes them to the branch.
+#
+# - Trigger: `push` to `renovate/**`. The org ruleset "org-upstream-branches" only lets a few GitHub Apps
+#   (renovate, opencontrolplane-ci, ...) create/update these branches, so no human or fork can trigger this job.
+#   `push` is used instead of `pull_request` because the branch policy of the `release` environment
+#   (main, renovate/*) is evaluated against the pushed branch, not against refs/pull/<n>/merge.
+# - Push: the same ruleset blocks `github-actions[bot]`, so the commit is created with a token of the
+#   opencontrolplane-ci GitHub App, which is allowed to bypass it. Its key is a secret of the `release` environment.
+# - Signature: the commit is created through the GitHub API (GraphQL createCommitOnBranch), so that GitHub signs
+#   it. Commits created with `git commit` + `git push` are unsigned and would be blocked by the signature rules.
+# - Author: the API commit is authored by opencontrolplane-ci[bot]. This author must be listed in
+#   `gitIgnoredAuthors` in .github/renovate.json, otherwise Renovate considers the branch modified and stops
+#   updating it. If Renovate rebases the branch, this workflow runs again and re-adds the digest commit.
+# - Verification: pushing with an app token triggers this workflow once more on the new commit. That run finds
+#   nothing to update and only verifies that the constructor builds with the committed digests.
+
+on:
+  push:
+    branches:
+      - renovate/**
+    paths:
+      - component-constructor.yaml
+      # the algorithm name written to the digests depends on the OCM CLI version,
+      # so a Renovate bump of the OCM version needs fresh digests as well
+      - .github/actions/setup-ocm/action.yaml
+
+permissions:
+  contents: read # writing is done with the GitHub App token below
+
+concurrency:
+  group: update-digests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update-digests:
+    name: Update digests
+    runs-on: ubuntu-26.04
+    environment: release # provides OPENCONTROLPLANE_CI_PEM_FILE
+    steps:
+      - name: Create GitHub App token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        id: app-token
+        with:
+          app-id: 1312871 # opencontrolplane-ci GitHub App
+          private-key: ${{ secrets.OPENCONTROLPLANE_CI_PEM_FILE }}
+          # the token is only needed to push the digest commit, do not inherit all permissions of the installation
+          permission-contents: write
+
+      - name: Checkout branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false # the app token is only passed to the push step
+
+      - name: Setup OCM
+        uses: $/.github/actions/setup-ocm
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: hack/update-digests/go.mod
+
+      - name: Update digests
+        run: |
+          go build -C hack/update-digests -o "$RUNNER_TEMP/update-digests" .
+          "$RUNNER_TEMP/update-digests"
+
+      - name: Verify component constructor
+        env:
+          OPENMCP_VERSION: v0.0.0-verify
+        run: |
+          ocm add cv --config ocm-config.yaml \
+            --constructor component-constructor.yaml \
+            --repository "ctf::$RUNNER_TEMP/verify-ctf"
+
+      - name: Stage digests
+        run: git add component-constructor.yaml
+
+      # Creates a GitHub-signed commit, does nothing if the digests are already up to date.
+      # Pinned to a commit of openmcp-project/build (#252), there is no release of it yet.
+      - name: Commit digests
+        uses: openmcp-project/build/.github/actions/create-signed-commit@494559b5401b85f9101c5e88df3281c8644e3802
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: ${{ github.ref_name }}
+          headline: "chore: update component reference digests"

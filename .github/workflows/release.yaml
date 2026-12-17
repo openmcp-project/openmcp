@@ -16,7 +16,6 @@ permissions:
 
 env:
   OCI_URL: ghcr.io/openmcp-project/components
-  OCM_VERSION: v0.25.0
   OCM_COMPONENT: github.com/openmcp-project/openmcp
 
 jobs:
@@ -78,10 +77,7 @@ jobs:
 
       - name: setup OCM
         if: ${{ env.SKIP != 'true' }}
-        run: |
-          curl -fsSL "https://github.com/open-component-model/open-component-model/releases/download/${OCM_VERSION}/ocm-linux-amd64" --output "$RUNNER_TEMP/ocm"
-          chmod +x "$RUNNER_TEMP/ocm"
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+        uses: $/.github/actions/setup-ocm
 
       - name: Install cosign
         if: ${{ env.SKIP != 'true' }}
