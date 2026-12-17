@@ -9,11 +9,13 @@ name: Update component digests
 #   (renovate, opencontrolplane-ci, ...) create/update these branches, so no human or fork can trigger this job.
 #   `push` is used instead of `pull_request` because the branch policy of the `release` environment
 #   (main, renovate/*) is evaluated against the pushed branch, not against refs/pull/<n>/merge.
-# - Push: the same ruleset blocks `github-actions[bot]`, so the commit is pushed with a token of the
+# - Push: the same ruleset blocks `github-actions[bot]`, so the commit is created with a token of the
 #   opencontrolplane-ci GitHub App, which is allowed to bypass it. Its key is a secret of the `release` environment.
-# - Author: the commit is authored by github-actions[bot]. The shared Renovate config lists this author in
-#   `gitIgnoredAuthors`, so Renovate does not consider the branch modified and keeps rebasing it.
-#   If Renovate rebases the branch, this workflow runs again and re-adds the digest commit.
+# - Signature: the commit is created through the GitHub API (GraphQL createCommitOnBranch), so that GitHub signs
+#   it. Commits created with `git commit` + `git push` are unsigned and would be blocked by the signature rules.
+# - Author: the API commit is authored by opencontrolplane-ci[bot]. This author must be listed in
+#   `gitIgnoredAuthors` in .github/renovate.json, otherwise Renovate considers the branch modified and stops
+#   updating it. If Renovate rebases the branch, this workflow runs again and re-adds the digest commit.
 # - Verification: pushing with an app token triggers this workflow once more on the new commit. That run finds
 #   nothing to update and only verifies that the constructor builds with the committed digests.
 
@@ -75,17 +77,14 @@ jobs:
             --constructor component-constructor.yaml \
             --repository "ctf::$RUNNER_TEMP/verify-ctf"
 
-      - name: Commit and push digests
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: |
-          if git diff --quiet -- component-constructor.yaml; then
-            echo "Digests are already up to date."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          # must match gitIgnoredAuthors in the shared renovate config
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add component-constructor.yaml
-          git commit -m "chore: update component reference digests"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${GITHUB_REF_NAME}"
+      - name: Stage digests
+        run: git add component-constructor.yaml
+
+      # Creates a GitHub-signed commit, does nothing if the digests are already up to date.
+      # Pinned to a commit of openmcp-project/build (#252), there is no release of it yet.
+      - name: Commit digests
+        uses: openmcp-project/build/.github/actions/create-signed-commit@494559b5401b85f9101c5e88df3281c8644e3802
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          branch: ${{ github.ref_name }}
+          headline: "chore: update component reference digests"

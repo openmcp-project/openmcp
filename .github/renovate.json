@@ -4,6 +4,10 @@
     "github>openmcp-project/.github:renovate-config",
     ":disableRateLimiting"
   ],
+  "gitIgnoredAuthors": [
+    "github-actions[bot]@users.noreply.github.com",
+    "213051267+opencontrolplane-ci[bot]@users.noreply.github.com"
+  ],
   "packageRules": [
     {
       "matchManagers": ["github-actions"],
