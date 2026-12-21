@@ -96,11 +96,11 @@ components:
       - componentName: github.com/openmcp-project/service-provider-flux
         name: service-provider-flux
         # renovate: datasource=github-releases depName=openmcp-project/service-provider-flux
-        version: "v1.3.6"
+        version: "v1.4.0"
         digest:
           hashAlgorithm: SHA-256
           normalisationAlgorithm: jsonNormalisation/v4alpha3
-          value: 5e8eb6a35ba1344cffdd145ca63914498f5f6a0741129f2aeeb047596dafefc1
+          value: 157a26af90abd8036b2517740c6bf5dfce0babc08b8f1e7cdc15fa66ab784327
 
       - componentName: github.com/openmcp-project/service-provider-metrics-operator
         name: service-provider-metrics-operator
