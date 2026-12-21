@@ -22,7 +22,7 @@ components:
       - componentName: github.com/openmcp-project/openmcp-operator
         name: openmcp-operator
         # renovate: datasource=github-releases depName=openmcp-project/openmcp-operator
-        version: "v1.4.6"
+        version: "v1.5.0"
         digest:
           hashAlgorithm: SHA-256
           normalisationAlgorithm: jsonNormalisation/v4alpha3
