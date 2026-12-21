@@ -8,7 +8,7 @@ runs:
       shell: bash
       env:
         # renovate: datasource=github-releases depName=open-component-model/open-component-model
-        OCM_VERSION: v0.25.0
+        OCM_VERSION: v0.27.0
       run: |
         curl -fsSL "https://github.com/open-component-model/open-component-model/releases/download/${OCM_VERSION}/ocm-linux-amd64" --output "$RUNNER_TEMP/ocm"
         # install into a directory that is already in the PATH instead of extending the PATH via GITHUB_PATH
