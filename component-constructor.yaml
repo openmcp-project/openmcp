@@ -183,7 +183,7 @@ components:
         digest:
           hashAlgorithm: SHA-256
           normalisationAlgorithm: jsonNormalisation/v4alpha3
-          value: 77070c6e853c682311c7a1877ce59b88873803ba323a6aa573c22bbd5173d97d
+          value: af5a0af601c3c38b07e09dad148425ccea2e41c63ac97dbde4b1fc113fb0fe1c
 
       - componentName: github.com/openmcp-project/cluster-provider-kind
         name: cluster-provider-kind
