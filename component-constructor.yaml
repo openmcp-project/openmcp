@@ -26,7 +26,7 @@ components:
         digest:
           hashAlgorithm: SHA-256
           normalisationAlgorithm: jsonNormalisation/v4alpha3
-          value: 9067f17891f612b96fb2e83fce4d65c131f38aa67ff9b90103598cd3be3b6c7c
+          value: c05b72d698a10a268c2e8070249b746978a6f612678aa282316039744d1f4965
 
       - componentName: github.com/openmcp-project/gitops-templates
         name: gitops-templates
