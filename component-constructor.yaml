@@ -31,11 +31,11 @@ components:
       - componentName: github.com/openmcp-project/gitops-templates
         name: gitops-templates
         # renovate: datasource=github-releases depName=openmcp-project/gitops-templates
-        version: "v0.2.2"
+        version: "v0.2.3"
         digest:
           hashAlgorithm: SHA-256
           normalisationAlgorithm: jsonNormalisation/v4alpha3
-          value: 854d9084c17f41e66d148c805184584b8e6078090445c3b2b15441e8470acab0
+          value: eaf4ddfe4dda62591b5b8dfac0fc39145480d91ccbed591f103371a3e69483f6
 
       - componentName: github.com/openmcp-project/control-plane-operator
         name: control-plane-operator
