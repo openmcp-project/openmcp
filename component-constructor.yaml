@@ -35,7 +35,7 @@ components:
         digest:
           hashAlgorithm: SHA-256
           normalisationAlgorithm: jsonNormalisation/v4alpha3
-          value: eaf4ddfe4dda62591b5b8dfac0fc39145480d91ccbed591f103371a3e69483f6
+          value: 869a78806f415a9bbf05e52c2f3cd9017c0960af271195090cd44952673527c4
 
       - componentName: github.com/openmcp-project/control-plane-operator
         name: control-plane-operator
